@@ -10,7 +10,6 @@ botocore==1.44.13
 certifi==2026.11.20
 cffi==2.1.1
 charset-normalizer==3.5.3
--e git+https://github.com/pallets/click.git@cf19179e8e2fd54c601378cec9e0d21bb12b6fb1#egg=click
 colorama==0.4.6
 cryptography==50.0.2
 deprecation==2.1.0
