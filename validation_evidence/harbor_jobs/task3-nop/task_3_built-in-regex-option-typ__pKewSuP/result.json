@@ -1,0 +1,121 @@
+{
+    "id": "8c3778c9-0c51-4ad9-a236-b8f8b421e4f9",
+    "task_name": "codetask-ai/built-in-regex-option-type",
+    "trial_name": "task_3_built-in-regex-option-typ__pKewSuP",
+    "trial_uri": "file:///C:/Users/NIKUNJ/Downloads/CodeTask_AI_Prototype/generated_tasks/harbor_jobs/task3-nop/task_3_built-in-regex-option-typ__pKewSuP",
+    "task_id": {
+        "path": "C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\generated_tasks\\task_packages\\run_20261130_134835\\task_3_built-in-regex-option-type"
+    },
+    "source": null,
+    "task_checksum": "8b1ac66d0a03172b9c2082ef901779a0bf5446c1a8a7472590b0479e68b2cb6e",
+    "config": {
+        "task": {
+            "path": "C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\generated_tasks\\task_packages\\run_20261130_134835\\task_3_built-in-regex-option-type",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task_3_built-in-regex-option-typ__pKewSuP",
+        "trials_dir": "C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\generated_tasks\\harbor_jobs\\task3-nop",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "2dab8869-88ef-4408-aa64-7856921f5713",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": null,
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "RewardFileNotFoundError",
+        "exception_message": "No reward file found at C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\generated_tasks\\harbor_jobs\\task3-nop\\task_3_built-in-regex-option-typ__pKewSuP\\verifier\\reward.txt or C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\generated_tasks\\harbor_jobs\\task3-nop\\task_3_built-in-regex-option-typ__pKewSuP\\verifier\\reward.json",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\backend\\.venv\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 609, in run\n    await self._run()\n  File \"C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\backend\\.venv\\Lib\\site-packages\\harbor\\trial\\single_step.py\", line 51, in _run\n    await self._run_verifier()\n  File \"C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\backend\\.venv\\Lib\\site-packages\\harbor\\trial\\single_step.py\", line 98, in _run_verifier\n    self.result.verifier_result = await self._run_separate_verifier(\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<4 lines>...\n    )\n    ^\n  File \"C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\backend\\.venv\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 1081, in _run_separate_verifier\n    return await self._verify_with_timeout(verifier, timeout_sec)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\backend\\.venv\\Lib\\site-packages\\harbor\\trial\\trial.py\", line 974, in _verify_with_timeout\n    return await asyncio.wait_for(verifier.verify(), timeout=timeout_sec)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\NIKUNJ\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\asyncio\\tasks.py\", line 486, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\backend\\.venv\\Lib\\site-packages\\harbor\\verifier\\verifier.py\", line 304, in verify\n    raise RewardFileNotFoundError(\n    ...<3 lines>...\n    )\nharbor.verifier.verifier.RewardFileNotFoundError: No reward file found at C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\generated_tasks\\harbor_jobs\\task3-nop\\task_3_built-in-regex-option-typ__pKewSuP\\verifier\\reward.txt or C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\generated_tasks\\harbor_jobs\\task3-nop\\task_3_built-in-regex-option-typ__pKewSuP\\verifier\\reward.json\n",
+        "occurred_at": "2026-12-04T16:32:59.799269Z"
+    },
+    "started_at": "2026-12-04T16:25:37.323302Z",
+    "finished_at": "2026-12-04T16:32:59.802881Z",
+    "environment_setup": {
+        "started_at": "2026-12-04T16:25:37.404810Z",
+        "finished_at": "2026-12-04T16:32:35.032462Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-04T16:32:35.032531Z",
+        "finished_at": "2026-12-04T16:32:35.032620Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-04T16:32:35.032728Z",
+        "finished_at": "2026-12-04T16:32:35.071058Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-04T16:32:40.451038Z",
+        "finished_at": "2026-12-04T16:32:59.790303Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,9 @@
+[
+  "tests/test_duration_type.py::test_duration_conversion",
+  "tests/test_duration_type.py::test_invalid_duration",
+  "tests/test_duration_type.py::test_timedelta_value_is_returned_unchanged",
+  "tests/test_duration_type.py::test_duration_cli_option",
+  "tests/test_duration_type.py::test_timedelta_type_registration",
+  "tests/test_duration_type.py::test_timedelta_default_type_inference",
+  "tests/test_duration_type.py::test_duration_help_format"
+]

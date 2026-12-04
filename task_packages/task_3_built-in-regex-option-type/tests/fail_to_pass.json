@@ -1,0 +1,7 @@
+[
+  "tests/test_regex_param_type.py::test_regex_accepts_digits",
+  "tests/test_regex_param_type.py::test_regex_rejects_letters",
+  "tests/test_regex_param_type.py::test_regex_requires_full_match",
+  "tests/test_regex_param_type.py::test_invalid_pattern_raises_error",
+  "tests/test_regex_param_type.py::test_regex_cli_option"
+]

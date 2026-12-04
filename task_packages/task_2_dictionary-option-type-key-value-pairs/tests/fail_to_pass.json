@@ -1,0 +1,8 @@
+﻿[
+  "tests/test_key_value_type.py::test_basic_key_value_parsing",
+  "tests/test_key_value_type.py::test_per_key_type_conversion",
+  "tests/test_key_value_type.py::test_invalid_pair",
+  "tests/test_key_value_type.py::test_duplicate_keys",
+  "tests/test_key_value_type.py::test_empty_key",
+  "tests/test_key_value_type.py::test_cli_option_integration"
+]

@@ -1,0 +1,103 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..aa9d779 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -59,6 +59,7 @@ from .types import DateTime as DateTime
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
++from .types import HumanSize as HumanSize
+ from .types import INT as INT
+ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..61f5b1e 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -247,6 +248,78 @@ class CompositeParamType(ParamType[_ValueT_co]):
+     def arity(self) -> int: ...  # type: ignore[override]
+ 
+ 
++class HumanSize(ParamType[int]):
++    """Convert human-readable sizes to integer bytes.
++
++    Decimal suffixes (K, KB, MB, GB, TB) use powers of 1000.
++    Binary suffixes (KiB, MiB, GiB, TiB) use powers of 1024.
++    """
++
++    name = "size"
++
++    _SUFFIXES = {
++        "": 1,
++        "b": 1,
++        "k": 1000,
++        "kb": 1000,
++        "m": 1000**2,
++        "mb": 1000**2,
++        "g": 1000**3,
++        "gb": 1000**3,
++        "t": 1000**4,
++        "tb": 1000**4,
++        "kib": 1024,
++        "mib": 1024**2,
++        "gib": 1024**3,
++        "tib": 1024**4,
++    }
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        if isinstance(value, bool):
++            self.fail(f"{value!r} is not a valid size.", param, ctx)
++
++        if isinstance(value, int):
++            if value < 0:
++                self.fail("Size cannot be negative.", param, ctx)
++            return value
++
++        text = str(value).strip()
++        match = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)\s*([a-zA-Z]*)", text)
++
++        if match is None:
++            self.fail(
++                f"{value!r} is not a valid size. Use a number followed by a valid size suffix.",
++                param,
++                ctx,
++            )
++
++        number_text, suffix = match.groups()
++        multiplier = self._SUFFIXES.get(suffix.lower())
++
++        if multiplier is None:
++            self.fail(
++                f"Unknown size suffix {suffix!r}.",
++                param,
++                ctx,
++            )
++
++        result = float(number_text) * multiplier
++
++        if not result.is_integer():
++            self.fail(
++                f"{value!r} does not represent a whole number of bytes.",
++                param,
++                ctx,
++            )
++
++        return int(result)
++
++    def __repr__(self) -> str:
++        return "HUMAN_SIZE"
++
++
+ if t.TYPE_CHECKING:
+     # on Python 3.10 this will raise a TypeError
+ 

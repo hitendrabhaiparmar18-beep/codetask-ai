@@ -1,0 +1,10 @@
+{
+    "job_name": "task4-human-size-oracle-v2",
+    "jobs_dir": "C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\generated_tasks\\harbor_jobs",
+    "n_concurrent_trials": 1,
+    "tasks": [
+        {
+            "path": "C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\generated_tasks\\task_packages\\run_20261130_134835\\task_4_human-readable-size-option-type"
+        }
+    ]
+}

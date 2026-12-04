@@ -1,0 +1,95 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..dc7bfaf 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -63,6 +63,7 @@ from .types import INT as INT
+ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
+ from .types import Path as Path
++from .types import KeyValueType as KeyValueType
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..823925c 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -326,6 +326,61 @@ class StringParamType(ParamType[str]):
+         return "STRING"
+ 
+ 
++class KeyValueType(ParamType[dict[str, t.Any]]):
++    """Convert comma-separated key=value pairs into a dictionary.
++
++    Optionally convert individual values using a mapping of parameter types.
++    """
++
++    name = "key-value pairs"
++
++    def __init__(
++        self,
++        types: cabc.Mapping[str, ParamType] | None = None,
++    ) -> None:
++        self.types = types or {}
++
++    def convert(
++        self,
++        value: t.Any,
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> dict[str, t.Any]:
++        if isinstance(value, dict):
++            return value
++
++        result: dict[str, t.Any] = {}
++
++        for item in str(value).split(","):
++            if "=" not in item:
++                self.fail(
++                    f"{item!r} is not a valid key=value pair.",
++                    param,
++                    ctx,
++                )
++
++            key, raw_value = item.split("=", 1)
++            key = key.strip()
++            raw_value = raw_value.strip()
++
++            if not key:
++                self.fail("Dictionary keys cannot be empty.", param, ctx)
++
++            if key in result:
++                self.fail(f"Duplicate dictionary key: {key!r}.", param, ctx)
++
++            value_type = self.types.get(key)
++
++            if value_type is not None:
++                result[key] = value_type.convert(raw_value, param, ctx)
++            else:
++                result[key] = raw_value
++
++        return result
++
++    def __repr__(self) -> str:
++        return "KEY_VALUE"
++
+ if t.TYPE_CHECKING:
+     # on Python 3.10 this will raise a TypeError
+ 
+@@ -333,7 +388,6 @@ if t.TYPE_CHECKING:
+         choices: tuple[_ValueT_co, ...]
+         case_sensitive: bool
+ else:
+-
+     class ChoiceInfoDict(ParamTypeInfoDict):
+         choices: tuple[t.Any, ...]
+         case_sensitive: bool
+@@ -1414,6 +1468,8 @@ UNPROCESSED: t.Final[UnprocessedParamType] = UnprocessedParamType()
+ #: can also be selected by using ``str`` as type.
+ STRING: t.Final[StringParamType] = StringParamType()
+ 
++
++
+ #: An integer parameter.  This can also be selected by using ``int`` as
+ #: type.
+ INT: t.Final[IntParamType] = IntParamType()

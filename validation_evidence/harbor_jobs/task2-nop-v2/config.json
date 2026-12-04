@@ -1,0 +1,14 @@
+{
+    "job_name": "task2-nop-v2",
+    "jobs_dir": "C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\generated_tasks\\harbor_jobs",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\NIKUNJ\\Downloads\\CodeTask_AI_Prototype\\generated_tasks\\task_packages\\run_20261130_134835\\task_2_dictionary-option-type-key-value-pairs"
+        }
+    ]
+}

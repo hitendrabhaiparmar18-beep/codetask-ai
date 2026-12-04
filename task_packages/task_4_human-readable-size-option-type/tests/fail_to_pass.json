@@ -1,0 +1,8 @@
+﻿[
+  "tests/test_human_size.py::test_human_size_conversion",
+  "tests/test_human_size.py::test_invalid_human_size",
+  "tests/test_human_size.py::test_negative_integer_is_rejected",
+  "tests/test_human_size.py::test_boolean_is_rejected",
+  "tests/test_human_size.py::test_human_size_cli_option",
+  "tests/test_human_size.py::test_human_size_cli_invalid_option"
+]

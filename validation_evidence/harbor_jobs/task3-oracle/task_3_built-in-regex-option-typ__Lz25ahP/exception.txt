@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "C:\Users\NIKUNJ\Downloads\CodeTask_AI_Prototype\backend\.venv\Lib\site-packages\harbor\trial\trial.py", line 609, in run
+    await self._run()
+  File "C:\Users\NIKUNJ\Downloads\CodeTask_AI_Prototype\backend\.venv\Lib\site-packages\harbor\trial\single_step.py", line 40, in _run
+    await self._run_agent()
+  File "C:\Users\NIKUNJ\Downloads\CodeTask_AI_Prototype\backend\.venv\Lib\site-packages\harbor\trial\single_step.py", line 76, in _run_agent
+    await self._run_agent_phase(
+    ...<5 lines>...
+    )
+  File "C:\Users\NIKUNJ\Downloads\CodeTask_AI_Prototype\backend\.venv\Lib\site-packages\harbor\trial\trial.py", line 769, in _run_agent_phase
+    await asyncio.wait_for(
+    ...<6 lines>...
+    )
+  File "C:\Users\NIKUNJ\AppData\Local\Programs\Python\Python314\Lib\asyncio\tasks.py", line 486, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\NIKUNJ\Downloads\CodeTask_AI_Prototype\backend\.venv\Lib\site-packages\harbor\agents\oracle.py", line 97, in run
+    raise FileNotFoundError(f"Solution script not found: {solve_path}")
+FileNotFoundError: Solution script not found: C:\Users\NIKUNJ\Downloads\CodeTask_AI_Prototype\generated_tasks\task_packages\run_20261130_134835\task_3_built-in-regex-option-type\solution\solve.sh

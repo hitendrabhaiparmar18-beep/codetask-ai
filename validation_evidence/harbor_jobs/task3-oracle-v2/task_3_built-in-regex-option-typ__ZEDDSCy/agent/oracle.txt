@@ -1,0 +1,5 @@
+Applying RegexParamType reference solution...
+error: patch failed: src/click/types.py:4
+error: src/click/types.py: patch does not apply
+error: patch failed: src/click/__init__.py:62
+error: src/click/__init__.py: patch does not apply

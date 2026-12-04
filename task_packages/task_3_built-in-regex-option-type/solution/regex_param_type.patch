@@ -1,0 +1,57 @@
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -287,6 +288,35 @@
+                     message = t.cast("bytes", value).decode("utf-8", "replace")
+ 
+             self.fail(message, param, ctx)
++
++
++
++class RegexParamType(ParamType[str]):
++    """Validate a string against a regular expression."""
++
++    name = "regular expression"
++
++    def __init__(self, pattern: str, flags: int = 0) -> None:
++        self.pattern = pattern
++        self.regex = re.compile(pattern, flags)
++
++    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> str:
++        value = STRING.convert(value, param, ctx)
++
++        if self.regex.fullmatch(value) is None:
++            self.fail(
++                f"{value!r} does not match the required pattern {self.pattern!r}.",
++                param,
++                ctx,
++            )
++
++        return value
++
++    def __repr__(self) -> str:
++        return f"Regex({self.pattern!r})"
++
++
++Regex = RegexParamType
+ 
+ 
+ class UnprocessedParamType(ParamType[t.Any]):
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -62,6 +62,8 @@
+ from .types import INT as INT
+ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
++from .types import Regex as Regex
++from .types import RegexParamType as RegexParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
